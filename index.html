@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>臺中德化堂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 熱鬧、明亮、喜氣洋洋，像過年走進廟口
+   IDEA: 紅包＋金箔——朱紅封面撒滿金色祥雲與亮片，下面是明亮的紅金按鈕
+   PICTURE: 朱紅祥雲封面上，Q 版神明笑著站一排，金光從背後灑出
+   COLOUR and TYPE: 亮朱紅、金黃、暖白；Noto Serif TC 金色名字＋Noto Sans TC 內文
+   LAYOUT: 480px 單欄，名片式結構，卡片白底紅金細節 */
+:root{color-scheme:light;--bg:#fff8ee;--card:#ffffff;--ink:#3a1d12;--mute:#9a6b4f;--line:#f6dcc0;--acc:#c8473a;--acc2:#ff6b3d;--gold:#f2b200;--gold2:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M18 50c0-6 6-9 10-6 1-6 10-7 13-1 6-1 9 4 6 9H18z' fill='%23ffe6c2' opacity='.55'/%3E%3C/svg%3E");color:var(--ink);font:15px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{max-width:480px;margin:0 auto;min-height:100vh}
+.in{padding:0 18px}
+h2{font:700 17px "Noto Serif TC",serif;color:var(--acc);margin:30px 0 12px;display:flex;align-items:center;justify-content:center;gap:12px}
+h2::before,h2::after{content:"";width:46px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3E%3Cpath d='M0 6h30' stroke='%23f2b200' stroke-width='1.5'/%3E%3Cpath d='M38 1l5 5-5 5-5-5z' fill='%23f2b200'/%3E%3C/svg%3E") no-repeat center}
+h2::after{transform:scaleX(-1)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px -10px rgba(200,71,58,.35)}
+.tap{transition:transform .15s ease,box-shadow .15s}.tap:active{transform:scale(.98)}
+@media (hover:hover){.tap:hover{transform:translateY(-2px)}}
+.tap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg.i{width:22px;height:22px;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<style>
+.cover{position:relative;height:250px;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#ffc98a 0%,#f2875c 50%,#d9604a 100%);border-radius:0 0 28px 28px;box-shadow:0 10px 24px -12px rgba(190,80,55,.35)}
+.cover .clouds{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cg fill='none' stroke='%23ffd84d' stroke-width='1.6' opacity='.35'%3E%3Cpath d='M10 50c0-10 14-14 20-6 4-10 20-10 22 2 10-2 14 10 6 14H14c-4 0-4-6-4-10z'/%3E%3Cpath d='M70 22c0-7 10-10 14-4 3-7 14-7 16 1 7-1 10 7 4 10H73c-3 0-3-4-3-7z'/%3E%3C/g%3E%3C/svg%3E")}
+.cover .rays{position:absolute;left:50%;bottom:-120px;width:520px;height:520px;transform:translateX(-50%);background:repeating-conic-gradient(rgba(255,216,77,.22) 0 7deg,transparent 7deg 20deg);border-radius:50%;animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.cover .spark{position:absolute;width:6px;height:6px;background:var(--gold2);transform:rotate(45deg);border-radius:1px;animation:tw 2.6s ease-in-out infinite;box-shadow:0 0 8px #ffd84d}
+@keyframes tw{0%,100%{opacity:.2;transform:rotate(45deg) scale(.6)}50%{opacity:1;transform:rotate(45deg) scale(1.2)}}
+.cover .row{position:absolute;left:0;right:0;bottom:-4px;display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.cover .row{z-index:2}
+.cover .g{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cover img{display:block;height:170px;filter:drop-shadow(0 10px 12px rgba(120,10,10,.4));transform-origin:50% 100%}
+.cover img.s{height:112px}
+.g1 img{animation:hop 2.4s ease-in-out infinite}
+.g2 img{animation:sway 3.6s ease-in-out infinite}
+.g3 img{animation:ride 2.8s ease-in-out infinite}
+.g4 img{animation:wig 2.6s ease-in-out infinite -1.2s}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.08,.9)}75%{transform:translateY(-18px) scale(.96,1.05)}88%{transform:translateY(0) scale(1.05,.94)}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-4px)}}
+@keyframes ride{0%,100%{transform:translateY(0)}25%{transform:translateY(-7px) rotate(-1.5deg)}50%{transform:translateY(0)}75%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(0) translateY(-6px)}}
+.g.jump img{animation:jump .7s cubic-bezier(.3,.7,.4,1.3)!important}
+@keyframes jump{0%{transform:scale(1,1)}20%{transform:scale(1.12,.85)}50%{transform:translateY(-34px) scale(.92,1.1) rotate(-4deg)}80%{transform:translateY(0) scale(1.06,.94)}100%{transform:none}}
+.bub{position:absolute;z-index:3;left:50%;bottom:calc(100% + 2px);transform:translate(-50%,6px) scale(.6);opacity:0;white-space:nowrap;background:#fff;color:#b8402f;font:700 13px "Noto Sans TC",sans-serif;padding:5px 10px;border-radius:12px;box-shadow:0 4px 10px rgba(120,10,10,.35);transition:.25s;pointer-events:none}
+.bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
+.g.say .bub{opacity:1;transform:translate(-50%,0) scale(1)}
+.coin{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#f2b200 60%,#c98a00);box-shadow:0 0 6px rgba(255,216,77,.8);animation:rise linear infinite;z-index:1}
+.coin::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(160,100,0,.6);border-radius:2px}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-260px) rotate(360deg);opacity:0}}
+.cover .fu{position:absolute;top:18px;left:18px;width:52px;height:52px;background:var(--gold);color:#b8402f;font:700 26px/52px "Noto Serif TC",serif;text-align:center;transform:rotate(45deg);border-radius:6px;box-shadow:0 4px 10px rgba(120,10,10,.35)}
+.cover .fu span{display:block;transform:rotate(-45deg)}
+.id{text-align:center;padding:20px 18px 0}
+.id h1{display:inline-block;margin:0;padding:6px 26px;font:700 30px/1.2 "Noto Serif TC",serif;letter-spacing:.14em;color:#fff6d0;background:linear-gradient(180deg,#d9574a,#b8402f);border:2px solid var(--gold);border-radius:10px;box-shadow:0 0 0 4px #fff3d6,0 0 0 5px var(--gold),0 10px 20px -8px rgba(190,80,55,.35);text-shadow:0 2px 0 #9c1414}
+.id .tag{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.id .tag a{display:inline-flex;align-items:center;gap:5px;min-height:34px;font-size:13px;font-weight:700;color:var(--acc);background:#fff;border:1.5px solid #ffc9a0;border-radius:999px;padding:0 12px;box-shadow:0 3px 0 #ffd9b8}
+.id .tag a:active{transform:translateY(2px);box-shadow:none}
+.id .tag .op{width:7px;height:7px;border-radius:50%;background:#1fb35a;box-shadow:0 0 0 3px rgba(31,179,90,.2)}
+.id .tag .op.off{background:#b9a593;box-shadow:none}
+.bio{margin:12px auto 0;max-width:400px;text-align:left;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.bio p{margin:0 0 8px;color:var(--ink);font-size:14px;line-height:1.75}.bio p:last-child{margin:0}.bio b{color:var(--acc)}
+.icons{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.icons a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffdf6b,#f2b200);color:#a31616;box-shadow:0 4px 0 #d39a00,0 8px 14px -6px rgba(200,140,0,.6)}
+.status{margin:18px 18px 0;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:14px;background:linear-gradient(90deg,#fff3dc,#fff);border-color:#ffd9a8}
+.status .d{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.25}}
+.status b{font-weight:700}
+.status span:last-child{margin-left:auto;color:#fff;background:var(--acc);font-weight:700;white-space:nowrap;border-radius:999px;padding:2px 10px;font-size:13px}
+</style>
+<header>
+  <div class="cover" aria-hidden="true">
+    <div class="clouds"></div><div class="rays"></div><div class="fu"><span>福</span></div><i class="spark" style="top:40px;right:40px"></i><i class="spark" style="top:90px;right:90px;animation-delay:-1s"></i><i class="spark" style="top:60px;left:110px;animation-delay:-.5s"></i><i class="spark" style="top:120px;left:40px;animation-delay:-1.8s"></i><i class="spark" style="top:30px;left:220px;animation-delay:-2.2s"></i>
+    <i class="coin" style="left:12%;animation-duration:6s"></i><i class="coin" style="left:34%;animation-duration:7.5s;animation-delay:-3s"></i><i class="coin" style="left:58%;animation-duration:6.5s;animation-delay:-1.5s"></i><i class="coin" style="left:82%;animation-duration:8s;animation-delay:-5s"></i><i class="coin" style="left:70%;animation-duration:5.5s;animation-delay:-4s;width:10px;height:10px"></i>
+    <div class="row"><span class="g g1" data-say="吼～歡迎光臨！"><span class="bub"></span><img class="s" src="img/q/huzai.png" alt=""></span><span class="g g2" data-say="福氣來囉～"><span class="bub"></span><img src="img/q/laojun.png" alt=""></span><span class="g g3" data-say="哞～（阿青說：平安順利！）"><span class="bub"></span><img src="img/q/sunbin.png" alt=""></span><span class="g g4" data-say="吼！（天天開心！）"><span class="bub"></span><img class="s" src="img/q/zhangxiaohu.png" alt=""></span></div>
+  </div>
+  <div class="id">
+    <h1>臺中德化堂</h1>
+    <div class="tag"><a id="t-open" href="https://dehuatang2021.pse.is/9y757r" target="_blank" rel="noopener"><i class="op"></i><span>營業中</span></a><a id="t-next" href="#next-h"><span>🏮 下一次祈福</span></a><a href="https://dehuatang2021.pse.is/9y75cj" target="_blank" rel="noopener"><span>📍 導航</span></a></div>
+    <div class="bio"><p>臺中德化堂主祀三清道祖中的太上老君，龍虎兩側同祀孫臏真人、張天師、吳府千歲、臨水夫人、飛天虎將軍，下壇奉祀三尊虎爺。</p><p>🏮 每月農曆初一、十五日，固定舉辦補運點燈祈福<br>🎬 每週三、五、日更新 AI Q版神明小劇場</p><p><b>【服務項目】</b>補運點燈・元辰燈｜易經占卜｜各項擇日｜命名改名｜陽宅佈局｜陰宅堪輿｜通靈問事｜運動按摩・放鬆按摩</p></div>
+    <div class="icons">
+      <a class="tap" href="https://dehuatang2021.pse.is/9y759u" target="_blank" rel="noopener" aria-label="Facebook"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg></a>
+      <a class="tap" href="https://dehuatang2021.pse.is/9y75ac" target="_blank" rel="noopener" aria-label="Instagram"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="tap" href="https://dehuatang2021.pse.is/9y75av" target="_blank" rel="noopener" aria-label="Threads"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.6 11.2c-.3-2.4-1.9-3.6-4.3-3.6-2.6 0-4.2 1.9-4.2 4.4 0 2.7 1.7 4.5 4.3 4.5 2.1 0 3.5-1.2 3.5-3 0-1.7-1.3-2.7-3.3-2.7-1.6 0-2.6.8-2.6 1.9 0 1 .9 1.6 2 1.6 2.2 0 3.1-1.6 3.1-4.4"/><path d="M19.5 8.5C18.3 5.3 15.6 3.5 12 3.5c-5 0-8 3.4-8 8.5s3 8.5 8 8.5c3.4 0 6-1.6 7.3-4.4"/></svg></a>
+      <a class="tap" href="https://dehuatang2021.pse.is/9y75be" target="_blank" rel="noopener" aria-label="YouTube"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      <a class="tap" id="tt" href="#" hidden target="_blank" rel="noopener" aria-label="TikTok"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.6 3.8 4 4v3c-1.5.1-2.8-.4-4-1.2v6.1c0 3.6-2.8 6.1-6 6.1a6 6 0 0 1-6-6c0-3.6 3-6.3 6.8-5.9v3.2c-1.9-.4-3.6.9-3.6 2.7 0 1.6 1.2 2.8 2.8 2.8 1.7 0 2.9-1.2 2.9-3.2V3z"/></svg></a>
+      <a class="tap" href="https://dehuatang2021.pse.is/9y75cj" target="_blank" rel="noopener" aria-label="地圖"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<style>
+.links{display:grid;gap:10px;margin-top:22px}
+.lk{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 16px}
+.lk .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#fff0e0!important;color:var(--acc)!important}
+.lk .tx{flex:1}.lk b{display:block;font-size:15.5px;font-weight:700}.lk small{display:block;font-size:12.5px;color:var(--mute)}
+.lk .ch{color:var(--acc);font-size:20px;font-weight:700}
+.lk{min-height:62px;border-color:#ffd9b8}
+.lk.line{background:linear-gradient(135deg,#2bdc78,#06c755);border-color:#06c755;color:#fff;box-shadow:0 10px 20px -8px rgba(6,199,85,.6)}.lk.line small,.lk.line .ch{color:rgba(255,255,255,.85)}
+.lk.line .ic{background:#fff!important;color:#06c755!important}
+.lk[aria-disabled=true]{opacity:.6;pointer-events:none}
+</style>
+<main class="in">
+<div class="links">
+  <a class="box lk line tap" id="line-main" href="#" aria-disabled="true"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.2.1.6 0 .9l-.1.8c0 .2-.2.9.8.5s5.3-3.1 7.2-5.4c1.3-1.4 1.9-2.9 1.9-4.4 0-4-4-7.2-9.1-7.2z"/></svg></span><span class="tx"><b>加入官方 LINE</b><small id="line-note">問事、點燈報名、預約</small></span><span class="ch">›</span></a>
+  <a class="box lk tap" href="https://dehuatang2021.pse.is/9y759u" target="_blank" rel="noopener"><span class="ic" style="background:#1877f2!important;color:#fff!important"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z"/></svg></span><span class="tx"><b>Facebook</b><small>活動公告、祈福資訊</small></span><span class="ch">›</span></a>
+  <a class="box lk tap" href="https://dehuatang2021.pse.is/9y75ac" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(45deg,#f9a33a,#e1306c,#8a3ab9)!important;color:#fff!important"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>Instagram</b><small>神明小劇場、圖文</small></span><span class="ch">›</span></a>
+  <a class="box lk tap" href="https://dehuatang2021.pse.is/9y75av" target="_blank" rel="noopener"><span class="ic" style="background:#111!important;color:#fff!important"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.6 11.2c-.3-2.4-1.9-3.6-4.3-3.6-2.6 0-4.2 1.9-4.2 4.4 0 2.7 1.7 4.5 4.3 4.5 2.1 0 3.5-1.2 3.5-3 0-1.7-1.3-2.7-3.3-2.7-1.6 0-2.6.8-2.6 1.9 0 1 .9 1.6 2 1.6 2.2 0 3.1-1.6 3.1-4.4"/><path d="M19.5 8.5C18.3 5.3 15.6 3.5 12 3.5c-5 0-8 3.4-8 8.5s3 8.5 8 8.5c3.4 0 6-1.6 7.3-4.4"/></svg></span><span class="tx"><b>Threads</b><small>日常小故事、互動</small></span><span class="ch">›</span></a>
+  <a class="box lk tap" href="https://dehuatang2021.pse.is/9y75be" target="_blank" rel="noopener"><span class="ic" style="background:#ff0000!important;color:#fff!important"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></span><span class="tx"><b>YouTube</b><small>神明小劇場 Shorts</small></span><span class="ch">›</span></a>
+  <a class="box lk tap" href="https://dehuatang2021.pse.is/9y75bw" target="_blank" rel="noopener"><span class="ic" style="background:#111!important;color:#fff!important"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.3 1.6 3.8 4 4v3c-1.5.1-2.8-.4-4-1.2v6.1c0 3.6-2.8 6.1-6 6.1a6 6 0 0 1-6-6c0-3.6 3-6.3 6.8-5.9v3.2c-1.9-.4-3.6.9-3.6 2.7 0 1.6 1.2 2.8 2.8 2.8 1.7 0 2.9-1.2 2.9-3.2V3z"/></svg></span><span class="tx"><b>TikTok</b><small>神明小劇場短影音</small></span><span class="ch">›</span></a>
+</div>
+
+<style>
+.evs{overflow:hidden}
+.ev{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .dt{width:50px;text-align:center;flex:none;line-height:1.1;background:#fff1e2;border:1px solid #f5cfae;color:var(--acc);border-radius:10px;padding:5px 0;box-shadow:0 4px 8px -4px rgba(190,80,55,.35)}
+.ev .dt small{display:block;font-size:11px;color:#b9752a;font-weight:700}
+.ev .dt b{display:block;font:700 22px "Noto Serif TC",serif}
+.ev .tx{flex:1}.ev .tx b{display:block;font-size:14.5px}.ev .tx small{font-size:12.5px;color:var(--mute)}
+.ev .cd{font-size:12.5px;font-weight:700;color:#a36a00;background:#fff3c4;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.note{font-size:12px;color:var(--mute);margin:8px 2px 0}
+</style>
+<h2 id="next-h">近期祈福</h2>
+<div class="box evs" id="next"></div>
+<p class="note">農曆換算如有誤差，以德化堂公告為準。</p>
+
+<style>
+.pr{overflow:hidden}
+.pi{display:flex;align-items:baseline;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.pi:first-child{border-top:0}
+.pi .tx{flex:1}.pi b{display:block;font-size:15px}.pi small{font-size:12.5px;color:var(--mute)}
+.pi .p{font:700 19px "Noto Sans TC",sans-serif;color:var(--acc);white-space:nowrap}.pi .p em{font-style:normal;font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags{justify-content:center}.tags span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid #ffd9b8;background:#fff;color:var(--acc)}
+</style>
+<style>
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pkc{padding:14px 14px 12px;display:flex;flex-direction:column;gap:2px;text-align:center}
+.pkc b{font-size:15.5px}.pkc small{font-size:12px;color:var(--mute);min-height:2.6em;line-height:1.3}
+.pkc .p{font:700 26px "Noto Sans TC",sans-serif;color:var(--acc);margin-top:4px}.pkc .p em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500;margin-left:2px}
+.pkc.hi{background:linear-gradient(180deg,#fff6dc,#fff);border:2px solid var(--gold)}
+.pk{padding-top:8px}
+.pkc .rib{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 12px;border-radius:999px;background:linear-gradient(180deg,#ffcf4a,#f0a800);color:#7a2a00;font-size:12px;font-weight:800;letter-spacing:.1em;box-shadow:0 3px 8px -3px rgba(180,90,0,.6)}
+.pick{margin:10px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+.pkc{cursor:pointer;position:relative}
+.pkc[aria-pressed=true]{border:2px solid var(--acc)!important;background:linear-gradient(180deg,#fff0e6,#fff)!important;box-shadow:0 0 0 3px rgba(200,71,58,.15),0 8px 16px -8px rgba(200,71,58,.5)}
+.pkc[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;line-height:22px;font-weight:700}
+.sel{cursor:pointer;position:relative}
+.ck{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;border:1.5px solid #f0c49c;background:#fff}
+.mz .ck{position:relative;top:auto;right:auto;flex:none;align-self:center}
+.sel[aria-pressed=true]{border-color:var(--acc)!important;background:#ffece2!important}
+.sel[aria-pressed=true] .ck{background:var(--acc);border-color:var(--acc)}
+.sel[aria-pressed=true] .ck::after{content:"✓";display:block;color:#fff;font-size:11px;line-height:16px;text-align:center;font-weight:700}
+.mz.sel[aria-pressed=true]{background:#fff3ec!important;border-radius:10px}
+.book{border:0;width:100%;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:48px;border-radius:999px;background:linear-gradient(180deg,#e2684f,#c84a38);color:#fff;font-weight:700;box-shadow:0 6px 14px -6px rgba(190,80,55,.35)}
+.sv2{padding:6px 16px 14px}
+.mz{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mz .tx{flex:1}.mz b{display:block;font-size:15px}.mz small{font-size:12.5px;color:var(--mute)}
+.mz .p{font:700 19px "Noto Sans TC",sans-serif;color:var(--acc);white-space:nowrap}.mz .p em{font-style:normal;font-size:12px;color:var(--mute);font-weight:500;margin-left:2px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grid6 .fee{display:block;font-size:12px;font-weight:700;color:var(--acc);margin-top:2px}
+.grid6 span{position:relative;cursor:pointer;background:#fff6ec;border:1px solid #ffdcc0;border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;font-weight:700;color:var(--ink);line-height:1.6}
+.ask2{margin:10px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+</style>
+<h2>初一、十五 補運點燈祈福</h2>
+<div class="pk">
+  <div class="box pkc hi" data-pk="圓滿祈福款（15 天點燈＋補運、補庫 700 元）" tabindex="0" role="button" aria-pressed="false"><span class="rib">全天守護</span><b>圓滿祈福款</b><small>15 天點燈＋補運、補庫</small><div class="p">700<em>元</em></div></div>
+  <div class="box pkc" data-pk="圓滿款（15 天點燈 600 元）" tabindex="0" role="button" aria-pressed="false"><b>圓滿款</b><small>15 天點燈</small><div class="p">600<em>元</em></div></div>
+  <div class="box pkc" data-pk="基本祈福款（3 天點燈＋補運、補庫 500 元）" tabindex="0" role="button" aria-pressed="false"><b>基本祈福款</b><small>3 天點燈＋補運、補庫</small><div class="p">500<em>元</em></div></div>
+  <div class="box pkc" data-pk="基本款（3 天點燈 300 元）" tabindex="0" role="button" aria-pressed="false"><b>基本款</b><small>3 天點燈</small><div class="p">300<em>元</em></div></div>
+</div>
+<p class="pick">👆 點選想要的方案，再按下方按鈕用 LINE 報名</p>
+<button class="book tap" id="pk-go" type="button">用 LINE 報名點燈 ›</button>
+
+<h2>其他服務</h2>
+<div class="box sv2">
+  <div class="mz sel" data-sv="運動按摩・放鬆按摩" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i><div class="tx"><b>運動按摩・放鬆按摩</b><small>採預約制・<span class="svi">ⓘ 看介紹</span></small></div><div class="p">1,200<em>元・1 小時</em></div></div>
+  <div class="grid6"><span class="sel" data-sv="易經占卜" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>🔮<br>易經占卜<small class="svi">ⓘ 看介紹</small><small class="fee">隨喜</small></span><span class="sel" data-sv="各項擇日" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>📅<br>各項擇日<small class="svi">ⓘ 看介紹</small><small class="fee">1,200 元起</small></span><span class="sel" data-sv="命名改名" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>📇<br>命名改名<small class="svi">ⓘ 看介紹</small><small class="fee">1,600 元起</small></span><span class="sel" data-sv="陽宅佈局" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>🏡<br>陽宅佈局<small class="svi">ⓘ 看介紹</small><small class="fee">6,000 元</small></span><span class="sel" data-sv="陰宅堪輿" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>⛰️<br>陰宅堪輿<small class="svi">ⓘ 看介紹</small><small class="fee">6,000 元</small></span><span class="sel" data-sv="通靈問事" tabindex="0" role="button" aria-pressed="false"><i class="ck"></i>🧘<br>通靈問事<small class="svi">ⓘ 看介紹</small><small class="fee">隨喜</small></span></div>
+  <p class="ask2">👆 點項目看介紹・點圓圈直接勾選（可複選）</p>
+  <button class="book tap" id="sv-go" type="button" style="width:100%;border:0;font:inherit;font-weight:700">用 LINE 預約／詢問 ›</button>
+</div>
+
+<style>
+.gods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd{padding:14px 8px 12px;text-align:center}
+.gd .av{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff6c8,#ffd36b 70%,#f2b200);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border:3px solid #fff;box-shadow:0 0 0 2px var(--acc),0 6px 12px -6px rgba(190,80,55,.3)}
+.gd .av img{height:68px;transform:translateY(4px)}
+.gd{font:inherit;color:inherit;width:100%;cursor:pointer}
+.gd em{display:inline-block;margin-top:6px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--acc);border:1px solid #ffd3b0;border-radius:999px;padding:1px 9px;background:#fff6ec}
+.gd b{display:block;font-size:14px}.gd small{display:block;font-size:11.5px;color:var(--mute);line-height:1.4}
+</style>
+<style>
+.ck::before{content:"";position:absolute;inset:-12px}
+.svi{display:inline-block;margin-top:3px;font-size:10.5px;font-weight:700;color:#b06a2a}
+#sdlg{border:0;padding:0;border-radius:24px;max-width:min(380px,calc(100% - 32px));width:100%;background:#fffaf2;color:var(--ink);box-shadow:0 30px 60px -20px rgba(120,20,10,.5)}
+#sdlg::backdrop{background:rgba(60,10,5,.55);backdrop-filter:blur(3px)}
+#sdlg .hd{position:relative;padding:26px 20px 18px;text-align:center;color:#fff;background:radial-gradient(120% 120% at 50% 100%,#ffc98a,#f2875c 55%,#d9604a);border-radius:24px 24px 0 0}
+#sdlg .ic{width:66px;height:66px;margin:0 auto 8px;border-radius:50%;background:#fff6dc;display:flex;align-items:center;justify-content:center;font-size:34px;box-shadow:0 0 0 3px #ffd36b}
+#sdlg h3{margin:0;font:700 23px "Noto Serif TC",serif;letter-spacing:.08em}
+#sdlg .fe{display:inline-block;margin-top:8px;padding:2px 14px;border-radius:999px;background:linear-gradient(180deg,#ffcf4a,#f0a800);color:#7a2a00;font-weight:800;font-size:14px}
+#sdlg .bd{padding:16px 22px 20px}
+#sdlg p{margin:0 0 12px;font-size:15px;line-height:1.85}
+#sdlg dl{margin:0 0 14px;font-size:14px;line-height:1.7}
+#sdlg dt{font-weight:800;color:var(--acc);margin-top:8px}#sdlg dd{margin:2px 0 0}
+#sdlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--acc);font-size:20px;cursor:pointer}
+#sdlg .acts{display:flex;gap:8px}
+#sdlg .acts button{flex:1;min-height:46px;border-radius:999px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+#sdlg .add{border:2px solid var(--acc);background:#fff;color:var(--acc)}
+#sdlg .add[aria-pressed=true]{background:#ffece2}
+#sdlg .ask{border:0;background:linear-gradient(180deg,#e2684f,#c84a38);color:#fff;box-shadow:0 6px 14px -6px rgba(190,80,55,.35)}
+</style>
+<dialog id="sdlg" aria-label="服務介紹"><div class="hd"><button class="x" type="button" aria-label="關閉">✕</button><div class="ic"></div><h3></h3><span class="fe"></span></div><div class="bd"><p class="ds"></p><dl></dl><div class="acts"><button class="add" type="button" aria-pressed="false"></button><button class="ask tap" type="button">用 LINE 問這項 ›</button></div></div></dialog>
+<h2>德化堂的神明</h2>
+<div class="gods" id="gods"></div>
+
+<style>
+.vid{display:flex;gap:14px;padding:12px;align-items:center}
+.vid video{width:112px;aspect-ratio:9/16;border-radius:10px;background:#000;display:block;flex:none}
+.vposter{position:relative;width:112px;aspect-ratio:9/16;border-radius:10px;flex:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#ffc98a,#f2875c 55%,#d9604a);display:block}.vposter img{position:absolute;bottom:2px;left:-4px;width:66px}.vposter .v2{left:auto;right:-8px;bottom:40px;width:56px}.vposter span{position:absolute;top:22px;left:0;right:0;margin:0 auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:#c8473a;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.vid b{display:block;font-size:15px}.vid p{margin:4px 0 10px;font-size:13px;color:var(--mute)}
+.mini{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#fff6ec;border:1.5px solid #f0b994;color:var(--acc);font-size:13px;font-weight:700;box-shadow:0 4px 10px -4px rgba(190,80,55,.35)}
+.addr{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.addr .tx{flex:1}.addr b{display:block;font-size:15px}.addr small{font-size:12.5px;color:var(--mute)}
+footer{text-align:center;font-size:11.5px;color:var(--mute);padding:30px 20px 40px;line-height:1.8}
+footer b{font:700 14px "Noto Serif TC",serif;letter-spacing:.2em;color:var(--acc)}
+</style>
+<style>
+#gdlg{border:0;padding:0;border-radius:24px;max-width:min(380px,calc(100% - 32px));width:100%;background:#fffaf2;color:var(--ink);box-shadow:0 30px 60px -20px rgba(120,20,10,.5)}
+#gdlg::backdrop{background:rgba(60,10,5,.55);backdrop-filter:blur(3px)}
+#gdlg .hd{position:relative;height:190px;background:radial-gradient(120% 90% at 50% 100%,#ffc98a,#f2875c 50%,#d9604a);display:flex;align-items:flex-end;justify-content:center;border-radius:24px 24px 0 0;overflow:hidden}
+#gdlg .hd img{height:178px;filter:drop-shadow(0 10px 12px rgba(120,10,10,.4))}
+#gdlg .bd{padding:18px 22px 22px;text-align:center}
+#gdlg h3{margin:0;font:700 24px "Noto Serif TC",serif;color:var(--acc);letter-spacing:.08em}
+#gdlg .sb{margin-top:4px;font-size:13px;font-weight:700;color:#a36a00}
+#gdlg p{margin:12px 0 18px;text-align:left;font-size:15px;line-height:1.85}
+#gdlg .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:var(--acc);font-size:20px;cursor:pointer}
+</style>
+<dialog id="gdlg" aria-label="神明介紹"><div class="hd"><img alt=""><button class="x" type="button" aria-label="關閉">✕</button></div><div class="bd"><h3></h3><div class="sb"></div><p></p><a class="mini tap" href="https://dehuatang2021.pse.is/9y757r" target="_blank" rel="noopener">有問題問德化堂 ›</a></div></dialog>
+<h2>最新一集</h2>
+<div class="box vid">
+  <a class="vposter tap" href="https://dehuatang2021.pse.is/9y75d6" target="_blank" rel="noopener" aria-label="到 FB 看最新一集"><img src="img/q/huzai.png" alt=""><img class="v2" src="img/q/feitianhu.png" alt=""><span>▶</span></a>
+  <div><b>虎仔第一次值夜班</b><p>寒流夜，虎仔縮在廟門口發抖，飛天虎將軍帶牠巡廟暖身。</p><a class="mini tap" href="https://dehuatang2021.pse.is/9y75d6" target="_blank" rel="noopener">到 FB 看全部集數 ›</a></div>
+</div>
+
+<h2>位置與時間</h2>
+<div class="box addr"><div class="tx"><b>臺中市南區南平路164號</b><small>中興大學附近・10:00–22:00（公休另行公告）</small></div><a class="mini tap" href="https://dehuatang2021.pse.is/9y75cj" target="_blank" rel="noopener">導航 ›</a></div>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<style>#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;max-width:calc(100% - 32px);background:#3a1d12;color:#fff;font-size:14px;line-height:1.6;padding:10px 16px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:.25s;z-index:20;pointer-events:none;text-align:center}#toast.on{opacity:1;transform:translateX(-50%)}</style>
+<footer><b>臺中德化堂</b><br>神明在人間，故事在身邊<br>影片為 AI 製作之 Q 版動畫</footer>
+</div>
+
+<script>
+{
+const CFG={line:'https://dehuatang2021.pse.is/9y757r',tiktok:'https://dehuatang2021.pse.is/9y75bw'}; // 官方 LINE 加好友連結，例如 https://lin.ee/xxxx
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EV=[
+ ['2026-12-09','初一 補運點燈祈福','農曆十一月初一'],
+ ['2026-12-16','天赦日','元辰燈＋赦罪祈求組・800 元'],
+ ['2026-12-23','十五 補運點燈祈福','農曆十一月十五'],
+ ['2027-01-08','初一 補運點燈祈福','農曆十二月初一'],
+ ['2027-01-22','十五 補運點燈祈福','農曆十二月十五'],
+ ['2027-02-06','春節・初一祈福','農曆正月初一'],
+ ['2027-02-08','孫臏真人聖誕','農曆正月初三'],
+ ['2027-02-20','陳奶夫人聖誕・十五祈福','農曆正月十五'],
+ ['2027-02-28','天赦日','農曆正月廿三'],
+ ['2027-03-08','初一 補運點燈祈福','農曆二月初一'],
+ ['2027-03-22','太上老君聖誕・十五祈福','農曆二月十五'],
+ ['2027-04-29','天赦日','農曆三月廿三'],
+ ['2027-05-15','天赦日','農曆四月初十'],
+ ['2027-06-22','張天師聖誕','農曆五月十八'],
+ ['2027-07-09','飛天虎將軍聖誕','農曆六月初六'],
+ ['2027-07-14','天赦日','農曆六月十一'],
+ ['2027-09-26','天赦日','農曆八月廿六'],
+ ['2027-10-14','吳府千歲聖誕','農曆九月十五'],
+ ['2027-12-11','天赦日','農曆十一月十四']];
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const up=EV.map(([d,t,p])=>{const [y,m,dd]=d.split('-').map(Number);const dt=new Date(y,m-1,dd);return{dt,t,p,n:Math.round((dt-today)/864e5)}}).filter(e=>e.n>=0).slice(0,4);
+const cd=e=>e.n===0?'今天':e.n+' 天後';
+document.getElementById('next').innerHTML=up.length?up.map(e=>`<div class="ev"><div class="dt"><small>${e.dt.getMonth()+1} 月</small><b>${e.dt.getDate()}</b></div><div class="tx"><b>${esc(e.t)}</b><small>${esc(e.p)}</small></div><span class="cd">${cd(e)}</span></div>`).join(''):'<div class="ev"><div class="tx"><small>近期活動整理中，請加 LINE 詢問。</small></div></div>';
+if(up.length){const e=up[0];document.querySelector('#t-next span').textContent=`🏮 ${e.dt.getMonth()+1}/${e.dt.getDate()} 祈福・${cd(e)}`}
+{const tp=new Date(now.toLocaleString('en-US',{timeZone:'Asia/Taipei'}));const h=tp.getHours();const on=h>=10&&h<22;const o=document.getElementById('t-open');o.querySelector('.op').classList.toggle('off',!on);o.querySelector('span').textContent=on?'營業中':'休息中'}
+const G=[
+ ['laojun','太上老君','大老闆・主神','農曆二月十五','道教尊奉的道德天尊，三清之一，相傳就是寫下《道德經》的老子。紫氣東來、騎青牛西出函谷關的故事就是祂。德化堂的主神，大家都叫祂「大老闆」。'],
+ ['sunbin','孫臏真人','二老闆・兵法家','農曆正月初三','戰國時代的兵法家，相傳是鬼谷子的高徒，留下《孫臏兵法》。坐騎青牛阿青是太上老君所贈，手中杏黃旗是王母娘娘所賜。德化堂的「二老闆」，總是坐在阿青背上。'],
+ ['chennai','陳奶夫人','臨水夫人','農曆正月十五','臨水夫人陳靖姑，閩台信仰中重要的女神，溫柔守護婦女、孕產與孩童平安。'],
+ ['zhangtianshi','張天師','道教正一派天師','農曆五月十八','東漢張道陵，道教正一派的祖天師，在鶴鳴山修道。腳邊總跟著一隻黑老虎，就是張小虎。'],
+ ['wufu','吳府千歲','代天巡狩','農曆九月十五','王爺信仰中「代天巡狩」的千歲爺，替天巡視人間、驅邪保境，紅臉威嚴，其實很照顧信眾。'],
+ ['feitianhu','飛天虎將軍','鎮殿顧爐將軍','農曆六月初六','德化堂的鎮殿顧爐將軍，背上長著翅膀的黑虎，日夜守護殿堂與香爐，也常帶著虎仔巡視廟裡。'],
+ ['aqing','阿青','老君的青牛','','太上老君送給孫臏真人的青牛，平常載著孫臏真人。只會說「哞～」，神明都聽得懂，偶爾會偷吃供桌上的香蕉。'],
+ ['dahu','虎爺三兄弟','大虎・二虎・虎仔','','德化堂下壇的三尊虎爺：白色的大虎、黑灰色的二虎，還有黃色的小么虎仔。虎爺守護廟宇，也特別疼愛小朋友。'],
+ ['zhangxiaohu','張小虎','天師的黑老虎','','張天師腳邊的黑老虎，只會吼叫，字幕會幫牠翻譯。個性認真，偶爾也很調皮。']];
+document.getElementById('gods').innerHTML=G.map(([f,n,sb],i)=>`<button class="box gd tap" data-i="${i}" type="button"><div class="av"><img src="img/q/${f}.png" alt="${esc(n)}" loading="lazy"></div><b>${esc(n)}</b><small>${esc(sb)}</small><em>看介紹</em></button>`).join('');
+const dlg=document.getElementById('gdlg');
+document.getElementById('gods').addEventListener('click',ev=>{const b=ev.target.closest('.gd');if(!b)return;const [f,n,sb,bd,bio]=G[b.dataset.i];dlg.querySelector('img').src=`img/q/${f}.png`;dlg.querySelector('img').alt=n;dlg.querySelector('h3').textContent=n;dlg.querySelector('.sb').textContent=sb+(bd?`・聖誕 ${bd}`:'');dlg.querySelector('p').textContent=bio;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+dlg.addEventListener('click',ev=>{if(ev.target===dlg||ev.target.closest('.x'))dlg.close()});
+const lineUrl=CFG.line&&CFG.line.startsWith('https://')?CFG.line:'';
+const main=document.getElementById('line-main');
+if(lineUrl){main.href=lineUrl;main.target='_blank';main.rel='noopener';main.removeAttribute('aria-disabled')}else{document.getElementById('line-note').textContent='連結準備中，請先私訊 FB 或 IG'}
+if(CFG.tiktok&&CFG.tiktok.startsWith('https://')){const t=document.getElementById('tt');t.href=CFG.tiktok;t.hidden=false}
+for(const g of document.querySelectorAll('.cover .g')){g.querySelector('.bub').textContent=g.dataset.say;g.addEventListener('click',()=>{g.classList.remove('jump','say');void g.offsetWidth;g.classList.add('jump','say');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('jump','say'),1800)})}
+let auto=0;const gs=[...document.querySelectorAll('.cover .g')];setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=gs[auto++%gs.length];g.classList.add('say');setTimeout(()=>g.classList.remove('say'),1600)},3200);
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),4200)};
+const toggle=(el,single,group)=>{if(single)for(const o of document.querySelectorAll(group))if(o!==el)o.setAttribute('aria-pressed','false');el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')==='true'?'false':'true')};
+const bind=(sel,single)=>{for(const el of document.querySelectorAll(sel)){el.addEventListener('click',()=>toggle(el,single,sel));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el,single,sel)}})}};
+bind('[data-pk]',true);
+const SV={
+'運動按摩・放鬆按摩':['💆','1,200 元・1 小時','由師傅用手法舒緩肩頸、背部、腰部與腿部的緊繃痠痛，讓身體好好放鬆。',[['適合','久坐久站的上班族、運動後想放鬆、最近壓力大睡不好的人'],['預約方式','採預約制，請先用 LINE 約時間'],['提醒','按摩屬於放鬆保健，不能取代醫療；有受傷或身體不適，請先就醫']]],
+'易經占卜':['🔮','隨喜','工作、感情、財運、搬遷、合作……遇到猶豫不決的事，以易經起卦，解讀卦象，給你方向上的參考。',[['適合','面臨選擇、想聽聽另一種角度的人'],['事先準備','帶著一個具體的問題來，問得越清楚，解得越明白']]],
+'各項擇日':['📅','1,200 元起','結婚、入厝、搬家、開市、動土、安床、出行等人生大事，依當事人生辰八字，挑選合適的吉日吉時。',[['適合','即將辦喜事、搬新家、開店做生意的人'],['事先準備','相關人員的出生年月日（含時辰）、預計的日期範圍'],['費用說明','依項目與人數不同，1,200 元起']]],
+'命名改名':['📇','1,600 元起','新生兒命名、成人改名、公司或店面取名，依八字五行與姓名學，提供幾個名字建議，並說明每個字的意涵。',[['適合','準備迎接寶寶、想換個新名字、創業取店名的人'],['事先準備','出生年月日（含時辰）、姓氏，以及想用或想避開的字'],['費用說明','依項目不同，1,600 元起']]],
+'陽宅佈局':['🏡','6,000 元','到住家或店面實地勘察，看大門方位、格局、動線，以及床位、神位、辦公桌擺放，提供調整建議。',[['適合','買房看屋、新居入厝、店面開幕，或覺得家裡氣場不順的人'],['預約方式','需到現場勘察，請先用 LINE 約地點與時間']]],
+'陰宅堪輿':['⛰️','6,000 元','為祖先墓地或塔位勘察方位與環境，評估吉凶，並提供選址或調整的建議。',[['適合','準備為先人選地、整修祖墳、安置塔位的家庭'],['預約方式','需到現場勘察，請先用 LINE 約地點與時間']]],
+'通靈問事':['🧘','隨喜','透過德化堂神明指示，協助你釐清生活上的困擾，例如家運不順、工作卡關、心裡放不下的事，給予方向與化解建議。',[['適合','遇到難以解釋、不知從何下手的問題的人'],['事先準備','想請示的問題，以及當事人的姓名、出生年月日']]]};
+const sd=document.getElementById('sdlg');let cur=null;
+const setAdd=()=>{const on=cur.getAttribute('aria-pressed')==='true';const b=sd.querySelector('.add');b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 已加入預約':'＋ 加入預約'};
+const openSv=el=>{cur=el;const [ic,fee,ds,L]=SV[el.dataset.sv];sd.querySelector('.ic').textContent=ic;sd.querySelector('h3').textContent=el.dataset.sv;sd.querySelector('.fe').textContent=fee;sd.querySelector('.ds').textContent=ds;sd.querySelector('dl').innerHTML=L.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');setAdd();try{sd.showModal()}catch(e){sd.setAttribute('open','')}};
+for(const el of document.querySelectorAll('[data-sv]')){el.addEventListener('click',ev=>{if(ev.target.closest('.ck'))toggle(el,false);else openSv(el)});el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSv(el)}})}
+sd.querySelector('.add').addEventListener('click',()=>{toggle(cur,false);setAdd();if(cur.getAttribute('aria-pressed')==='true'){sd.close();toast('已加入，選好後按「用 LINE 預約／詢問」')}});
+sd.querySelector('.ask').addEventListener('click',()=>{sd.close();sendLine(`您好，我想預約／詢問：${cur.dataset.sv}。`)});
+sd.addEventListener('click',ev=>{if(ev.target===sd||ev.target.closest('.x'))sd.close()});
+const sendLine=async(msg)=>{try{await navigator.clipboard.writeText(msg)}catch(e){}
+ window.open('https://line.me/R/oaMessage/@178vbwcn/?'+encodeURIComponent(msg),'_blank','noopener');
+ toast('已打開德化堂 LINE，訊息已幫你填好，按「傳送」就完成了 🙏（若沒有自動帶入，直接貼上即可）')};
+document.getElementById('pk-go').addEventListener('click',()=>{const el=document.querySelector('[data-pk][aria-pressed=true]');if(!el){toast('請先點選一個點燈方案');return}sendLine(`您好，我想報名初一、十五補運點燈祈福：${el.dataset.pk}。`)});
+document.getElementById('sv-go').addEventListener('click',()=>{const L=[...document.querySelectorAll('[data-sv][aria-pressed=true]')].map(e=>e.dataset.sv);if(!L.length){toast('請先點選想詢問的服務（可複選）');return}sendLine(`您好，我想預約／詢問：${L.join('、')}。`)});
+for(const a of document.querySelectorAll('[data-ask]')){a.href=lineUrl||'https://www.facebook.com/DeHuaTang2021';a.target='_blank';a.rel='noopener'}
+}
+</script>
+</body>
+</html>
