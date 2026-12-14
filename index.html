@@ -46,6 +46,9 @@ svg.i{width:22px;height:22px;flex:none}
 .cover .g{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cover img{display:block;height:170px;filter:drop-shadow(0 10px 12px rgba(120,10,10,.4));transform-origin:50% 100%}
 .cover img.s{height:112px}
+.cover img.m{height:138px}
+.cover .g .sw{transition:opacity .35s,transform .35s cubic-bezier(.3,.7,.4,1.3)}
+.cover .g.out .sw{opacity:0;transform:translateY(30px) scale(.6)}
 .g1 img{animation:hop 2.4s ease-in-out infinite}
 .g2 img{animation:sway 3.6s ease-in-out infinite}
 .g3 img{animation:ride 2.8s ease-in-out infinite}
@@ -59,6 +62,9 @@ svg.i{width:22px;height:22px;flex:none}
 .bub{position:absolute;z-index:3;left:50%;bottom:calc(100% + 2px);transform:translate(-50%,6px) scale(.6);opacity:0;white-space:nowrap;background:#fff;color:#b8402f;font:700 13px "Noto Sans TC",sans-serif;padding:5px 10px;border-radius:12px;box-shadow:0 4px 10px rgba(120,10,10,.35);transition:.25s;pointer-events:none}
 .bub::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff}
 .g.say .bub{opacity:1;transform:translate(-50%,0) scale(1)}
+.cover .g1 .bub{left:4px;transform:translate(0,6px) scale(.6);transform-origin:20% 100%}.cover .g1.say .bub{transform:none}.cover .g1 .bub::after{left:34px}
+.cover .g4 .bub{left:auto;right:4px;transform:translate(0,6px) scale(.6);transform-origin:80% 100%}.cover .g4.say .bub{transform:none}.cover .g4 .bub::after{left:auto;right:29px}
+
 .coin{position:absolute;bottom:-20px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#f2b200 60%,#c98a00);box-shadow:0 0 6px rgba(255,216,77,.8);animation:rise linear infinite;z-index:1}
 .coin::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(160,100,0,.6);border-radius:2px}
 @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(-260px) rotate(360deg);opacity:0}}
@@ -85,7 +91,7 @@ svg.i{width:22px;height:22px;flex:none}
   <div class="cover" aria-hidden="true">
     <div class="clouds"></div><div class="rays"></div><div class="fu"><span>福</span></div><i class="spark" style="top:40px;right:40px"></i><i class="spark" style="top:90px;right:90px;animation-delay:-1s"></i><i class="spark" style="top:60px;left:110px;animation-delay:-.5s"></i><i class="spark" style="top:120px;left:40px;animation-delay:-1.8s"></i><i class="spark" style="top:30px;left:220px;animation-delay:-2.2s"></i>
     <i class="coin" style="left:12%;animation-duration:6s"></i><i class="coin" style="left:34%;animation-duration:7.5s;animation-delay:-3s"></i><i class="coin" style="left:58%;animation-duration:6.5s;animation-delay:-1.5s"></i><i class="coin" style="left:82%;animation-duration:8s;animation-delay:-5s"></i><i class="coin" style="left:70%;animation-duration:5.5s;animation-delay:-4s;width:10px;height:10px"></i>
-    <div class="row"><span class="g g1" data-say="吼～歡迎光臨！"><span class="bub"></span><img class="s" src="img/q/huzai.png" alt=""></span><span class="g g2" data-say="福氣來囉～"><span class="bub"></span><img src="img/q/laojun.png" alt=""></span><span class="g g3" data-say="哞～（阿青說：平安順利！）"><span class="bub"></span><img src="img/q/sunbin.png" alt=""></span><span class="g g4" data-say="吼！（天天開心！）"><span class="bub"></span><img class="s" src="img/q/zhangxiaohu.png" alt=""></span></div>
+    <div class="row"><span class="g g1" data-say="吼～歡迎光臨！"><span class="bub"></span><span class="sw"><img class="s" src="img/q/huzai.png" alt=""></span></span><span class="g g2" data-say="福氣來囉～"><span class="bub"></span><img src="img/q/laojun.png" alt=""></span><span class="g g3" data-say="哞～（阿青說：平安順利！）"><span class="bub"></span><img src="img/q/sunbin.png" alt=""></span><span class="g g4" data-say="吼！（天天開心！）"><span class="bub"></span><span class="sw"><img class="s" src="img/q/zhangxiaohu.png" alt=""></span></span></div>
   </div>
   <div class="id">
     <h1>臺中德化堂</h1>
@@ -312,8 +318,28 @@ const lineUrl=CFG.line&&CFG.line.startsWith('https://')?CFG.line:'';
 const main=document.getElementById('line-main');
 if(lineUrl){main.href=lineUrl;main.target='_blank';main.rel='noopener';main.removeAttribute('aria-disabled')}else{document.getElementById('line-note').textContent='連結準備中，請先私訊 FB 或 IG'}
 if(CFG.tiktok&&CFG.tiktok.startsWith('https://')){const t=document.getElementById('tt');t.href=CFG.tiktok;t.hidden=false}
-for(const g of document.querySelectorAll('.cover .g')){g.querySelector('.bub').textContent=g.dataset.say;g.addEventListener('click',()=>{g.classList.remove('jump','say');void g.offsetWidth;g.classList.add('jump','say');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('jump','say'),1800)})}
-let auto=0;const gs=[...document.querySelectorAll('.cover .g')];setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=gs[auto++%gs.length];g.classList.add('say');setTimeout(()=>g.classList.remove('say'),1600)},3200);
+const SAY={
+huzai:['吼～歡迎光臨！','我是虎仔，全廟最兇！','吼……我這是省電模式。'],
+zhangxiaohu:['吼！（天天開心！）','吼～（本虎幫你蓋章！）','吼！（出門平安喔！）'],
+dahu:['吼。（大哥說：歡迎。）','虎爺三兄弟值班中！','吼～（守護你一整年！）'],
+feitianhu:['鎮殿顧爐，有我在！','吼～（今晚我巡廟！）','香爐我顧，你安心。'],
+wufu:['值班靠合作，不靠嗓門。','代天巡狩，保你平安！','本千歲巡廟中！'],
+chennai:['好孩子，平安長大喔～','媽媽們辛苦了！','臨水護佑，闔家平安。'],
+zhangtianshi:['把牽掛告訴神明吧。','畫張平安符給你～','正一天師，替你祈福。'],
+laojun:['福氣來囉～','慢慢來，比較快。','天地養萬物，日月照常走。'],
+sunbin:['哞～（阿青說：平安順利！）','二老闆坐鎮，排兵佈陣！','哞～（今天沒偷吃香蕉！）']};
+const SIZE={huzai:'s',zhangxiaohu:'s',dahu:'s',feitianhu:'m',wufu:'m',chennai:'m',zhangtianshi:'m'};
+const POOL=['huzai','zhangxiaohu','dahu','feitianhu','wufu','chennai','zhangtianshi'];
+const keyOf=g=>{const m=g.querySelector('img').src.match(/q\/(\w+)\.png/);return m?m[1]:''};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sayNow=g=>{const L=SAY[keyOf(g)];g.querySelector('.bub').textContent=L?pick(L):g.dataset.say};
+for(const g of document.querySelectorAll('.cover .g')){sayNow(g);g.addEventListener('click',()=>{sayNow(g);g.classList.remove('jump','say');void g.offsetWidth;g.classList.add('jump','say');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('jump','say'),1800)})}
+for(const k of POOL){const im=new Image();im.src='img/q/'+k+'.png'}
+const sides=[document.querySelector('.cover .g1'),document.querySelector('.cover .g4')];
+const swapSide=(g,k)=>{g.classList.add('out');setTimeout(()=>{const im=g.querySelector('img');im.src='img/q/'+k+'.png';im.className=SIZE[k]||'s';sayNow(g);g.classList.remove('out');setTimeout(()=>{g.classList.add('say');setTimeout(()=>g.classList.remove('say'),1800)},400)},380)};
+(()=>{const a=[...POOL].sort(()=>Math.random()-.5);const im0=sides[0].querySelector('img'),im1=sides[1].querySelector('img');im0.src='img/q/'+a[0]+'.png';im0.className=SIZE[a[0]];im1.src='img/q/'+a[1]+'.png';im1.className=SIZE[a[1]];sides.forEach(sayNow)})();
+let sideTurn=0;setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=sides[sideTurn++%2];const used=sides.map(keyOf);swapSide(g,pick(POOL.filter(k=>!used.includes(k))))},7000);
+let auto=0;const gs=[...document.querySelectorAll('.cover .g')];setInterval(()=>{if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const g=gs[auto++%gs.length];if(g.classList.contains('out'))return;sayNow(g);g.classList.add('say');setTimeout(()=>g.classList.remove('say'),1600)},3200);
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),4200)};
 const toggle=(el,single,group)=>{if(single)for(const o of document.querySelectorAll(group))if(o!==el)o.setAttribute('aria-pressed','false');el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')==='true'?'false':'true')};
 const bind=(sel,single)=>{for(const el of document.querySelectorAll(sel)){el.addEventListener('click',()=>toggle(el,single,sel));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(el,single,sel)}})}};
