@@ -235,8 +235,17 @@ svg.i{width:22px;height:22px;flex:none}
 
 <style>
 .vid{display:flex;gap:14px;padding:12px;align-items:center}
-.vid video{width:112px;aspect-ratio:9/16;border-radius:10px;background:#000;display:block;flex:none}
-.vposter{position:relative;width:112px;aspect-ratio:9/16;border-radius:10px;flex:none;overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#ffc98a,#f2875c 55%,#d9604a);display:block}.vposter img{position:absolute;bottom:2px;left:-4px;width:66px}.vposter .v2{left:auto;right:-8px;bottom:40px;width:56px}.vposter span{position:absolute;top:22px;left:0;right:0;margin:0 auto;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:#c8473a;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.vid .vc{position:relative;width:118px;flex:none;border-radius:10px;overflow:hidden;display:block;box-shadow:0 6px 14px -6px rgba(60,20,10,.5)}
+.vid .vc img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.vid .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--acc);display:flex;align-items:center;justify-content:center;padding-left:3px;font-size:16px}
+.vid .nw{position:absolute;top:6px;left:6px;background:linear-gradient(180deg,#ffcf4a,#f0a800);color:#7a2a00;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px}
+.vid .se{display:block;font-size:12px;font-weight:700;color:#b9752a}
+.nx{margin:8px 4px 0;font-size:13px;color:var(--mute);text-align:center}
+.older::before{content:"往期影片";grid-column:1/-1;font-size:12px;font-weight:700;color:var(--mute)}
+.older{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.older a{display:block;border-radius:8px;overflow:hidden;position:relative}
+.older img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.older span{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));line-height:1.3}
 .vid b{display:block;font-size:15px}.vid p{margin:4px 0 10px;font-size:13px;color:var(--mute)}
 .mini{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;background:#fff6ec;border:1.5px solid #f0b994;color:var(--acc);font-size:13px;font-weight:700;box-shadow:0 4px 10px -4px rgba(190,80,55,.35)}
 .addr{display:flex;align-items:center;gap:12px;padding:14px 16px}
@@ -257,10 +266,12 @@ footer b{font:700 14px "Noto Serif TC",serif;letter-spacing:.2em;color:var(--acc
 </style>
 <dialog id="gdlg" aria-label="神明介紹"><div class="hd"><img alt=""><button class="x" type="button" aria-label="關閉">✕</button></div><div class="bd"><h3></h3><div class="sb"></div><p></p><a class="mini tap" href="https://dehuatang2021.pse.is/9y757r" target="_blank" rel="noopener">有問題問德化堂 ›</a></div></dialog>
 <h2>最新一集</h2>
-<div class="box vid">
-  <a class="vposter tap" href="https://dehuatang2021.pse.is/9y75d6" target="_blank" rel="noopener" aria-label="到 FB 看最新一集"><img src="img/q/huzai.png" alt=""><img class="v2" src="img/q/feitianhu.png" alt=""><span>▶</span></a>
-  <div><b>虎仔第一次值夜班</b><p>寒流夜，虎仔縮在廟門口發抖，飛天虎將軍帶牠巡廟暖身。</p><a class="mini tap" href="https://dehuatang2021.pse.is/9y75d6" target="_blank" rel="noopener">到 FB 看全部集數 ›</a></div>
+<div class="box vid" id="latest">
+  <a class="vc tap" target="_blank" rel="noopener" href="https://dehuatang2021.pse.is/9y75d6"><img alt=""><span class="pl">▶</span><span class="nw">NEW</span></a>
+  <div class="vt"><small class="se"></small><b></b><p></p><a class="mini tap" href="https://dehuatang2021.pse.is/9y75d6" target="_blank" rel="noopener">到 FB 看影片 ›</a></div>
 </div>
+<p class="nx" id="nx" hidden></p>
+<div class="older" id="older"></div>
 
 <h2>位置與時間</h2>
 <div class="box addr"><div class="tx"><b>臺中市南區南平路164號</b><small>中興大學附近・10:00–22:00（公休另行公告）</small></div><a class="mini tap" href="https://dehuatang2021.pse.is/9y75cj" target="_blank" rel="noopener">導航 ›</a></div>
@@ -366,6 +377,23 @@ document.getElementById('pk-go').addEventListener('click',()=>{const el=document
 document.getElementById('sv-go').addEventListener('click',()=>{const L=[...document.querySelectorAll('[data-sv][aria-pressed=true]')].map(e=>e.dataset.sv);if(!L.length){toast('請先點選想詢問的服務（可複選）');return}sendLine(`您好，我想預約／詢問：${L.join('、')}。`)});
 for(const a of document.querySelectorAll('[data-ask]')){a.href=lineUrl||'https://www.facebook.com/DeHuaTang2021';a.target='_blank';a.rel='noopener'}
 }
+
+// ===== 最新一集：依上架時間自動切換（新增集數只要加在 EPS 最後面）=====
+const EPS=[
+{id:'ep03',t:'2026-12-06T19:00:00+08:00',se:'神仙值班中・第三集',ti:'虎仔第一次值夜班',ds:'寒流夜，虎仔縮在廟門口發抖，飛天虎將軍帶牠巡廟暖身。'},
+{id:'ep04',t:'2026-12-09T19:00:00+08:00',se:'神仙修仙錄・第一集',ti:'紫氣東來',ds:'老子西出函谷關，五千字一輩子都夠用。'},
+{id:'ep05',t:'2026-12-11T19:00:00+08:00',se:'神仙值班中・第四集',ti:'冬天賴床',ds:'寒流早上，棉被會吸人啦！'},
+{id:'ep06',t:'2026-12-13T19:00:00+08:00',se:'神仙值班中・第五集',ti:'虎爺三兄弟登場',ds:'最小的虎仔說自己全廟最兇……結果一比吼聲，現場安靜三秒。'},
+{id:'qj01',t:'2026-12-16T20:35:00+08:00',se:'老君說，用經養精・第一集',ti:'計畫泡湯了，心情依然很美',ds:'三週年露營遇上大雨，烤肉改火鍋——活動可以改，陪伴不用取消。'},
+{id:'ep08',t:'2026-12-18T19:00:00+08:00',se:'神仙值班中・第六集',ti:'媽媽也需要一張平安符',ds:'兒子要出國，媽媽來求平安符，最後小小聲問：「我也能求一張嗎？」'}];
+(()=>{const now=Date.now(),FB='https://dehuatang2021.pse.is/9y75d6';
+const out=EPS.filter(e=>Date.parse(e.t)<=now),next=EPS.find(e=>Date.parse(e.t)>now);
+const L=document.getElementById('latest');if(!out.length)return;const cur=out[out.length-1];
+L.querySelector('.vc img').src='img/ep/'+cur.id+'.jpg';L.querySelector('.vc img').alt=cur.ti;
+L.querySelector('.se').textContent=cur.se;L.querySelector('b').textContent=cur.ti;L.querySelector('p').textContent=cur.ds;
+L.querySelector('.nw').hidden=now-Date.parse(cur.t)>4*864e5;
+if(next){const d=new Date(next.t),n=document.getElementById('nx');n.hidden=false;n.textContent=`🎬 下一集《${next.ti}》${d.getMonth()+1}/${d.getDate()} 晚上 ${d.getHours()>12?d.getHours()-12:d.getHours()}${d.getMinutes()?':'+String(d.getMinutes()).padStart(2,'0'):''} 點上架`}
+document.getElementById('older').innerHTML=out.slice(-4,-1).reverse().map(e=>`<a class="tap" href="${FB}" target="_blank" rel="noopener"><img src="img/ep/${e.id}.jpg" alt="${e.ti}" loading="lazy"></a>`).join('')})();
 </script>
 </body>
 </html>
